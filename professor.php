@@ -177,8 +177,16 @@ topo_professor('Meus Alunos', 'alunos');
       <p><a href="professor.php" class="link-secundario">Ver todos os alunos</a></p>
     </div>
   <?php else: ?>
+    <!-- BUSCA POR NOME: o JavaScript esconde/mostra as linhas, sem recarregar a página -->
+    <div class="filtro-alunos">
+      <input type="search" id="busca-aluno" class="campo-busca"
+             placeholder="Buscar aluno pelo nome..." aria-label="Buscar aluno pelo nome"
+             autocomplete="off" />
+      <p class="filtro-alunos__contador" id="contador-alunos" role="status" hidden></p>
+    </div>
+
     <!-- TABELA DE ALUNOS: vira um card por aluno no celular (classe tabela-cards + data-label) -->
-    <div class="tabela-wrapper">
+    <div class="tabela-wrapper" id="tabela-alunos-wrapper">
       <table class="tabela-cards tabela-alunos">
         <tr>
           <th>Nome</th>
@@ -190,7 +198,7 @@ topo_professor('Meus Alunos', 'alunos');
           <th>Ação</th>
         </tr>
         <?php foreach ($alunos_tabela as $aluno): ?>
-          <tr>
+          <tr data-aluno="<?= htmlspecialchars($aluno['nome']) ?>">
             <td class="td-titulo"><?= htmlspecialchars($aluno['nome']) ?></td>
 
             <!-- Idade: "—" se o aluno não tem data de nascimento cadastrada -->
@@ -239,6 +247,12 @@ topo_professor('Meus Alunos', 'alunos');
           </tr>
         <?php endforeach; ?>
       </table>
+    </div>
+
+    <!-- Aparece quando a busca não encontra nenhum aluno -->
+    <div id="busca-aluno-vazia" class="card estado-vazio" style="margin-top: 24px;" hidden>
+      <h3>Nenhum aluno encontrado</h3>
+      <p>Confira a escrita do nome ou apague a busca para ver todos.</p>
     </div>
   <?php endif; ?>
 

@@ -60,12 +60,12 @@ button {
   --branco: #ffffff;
 
   /* Cores "com significado" (mudam no modo escuro, no fim do arquivo) */
-  --texto: var(--preto);        /* texto principal */
-  --texto-suave: #4a4038;       /* parágrafos */
-  --superficie: var(--branco);  /* fundo de cards, campos e header */
-  --amarelo: #8a6100;           /* status "Em andamento" */
+  --texto: var(--preto); /* texto principal */
+  --texto-suave: #4a4038; /* parágrafos */
+  --superficie: var(--branco); /* fundo de cards, campos e header */
+  --amarelo: #8a6100; /* status "Em andamento" */
   --amarelo-claro: #fff4d6;
-  --laranja: #b2510c;           /* status "Vence logo" */
+  --laranja: #b2510c; /* status "Vence logo" */
   --laranja-claro: #ffead9;
 
   --font-titulo: "Poppins", sans-serif;
@@ -484,6 +484,17 @@ p {
   background: var(--cinza-claro);
 }
 
+/* Foto da seção "nossa história" (o :not(.slide) deixa o carrossel da home de fora) */
+.sobre__foto {
+  overflow: hidden;
+}
+
+.sobre__foto img:not(.slide) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 @media (min-width: 1024px) {
   .sobre__inner {
     grid-template-columns: 1fr 1fr;
@@ -515,6 +526,19 @@ p {
   border-radius: var(--raio-card);
   background: var(--preto);
   margin-bottom: 16px;
+}
+
+/* A foto preenche o quadrado do card sem distorcer.
+   object-position deixa o corte por baixo: em foto de pessoa o rosto fica na parte de cima. */
+.professor__foto {
+  overflow: hidden;
+}
+
+.professor__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
 }
 
 .professor__especialidade {
@@ -1458,6 +1482,25 @@ table {
   margin-top: 32px;
 }
 
+/* Busca da tela Meus Alunos (mesmo campo da busca de exercícios) */
+.filtro-alunos {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+.filtro-alunos__contador {
+  font-size: 0.85rem;
+  color: var(--cinza-texto);
+}
+
+@media (min-width: 768px) {
+  .filtro-alunos {
+    max-width: 420px;
+  }
+}
+
 /* Campo de busca com lupa desenhada em SVG (não precisa de imagem) */
 .campo-busca {
   width: 100%;
@@ -1579,7 +1622,6 @@ table {
   min-width: 92px;
   justify-content: center;
 }
-
 
 /* ===========================
    SUBTÍTULO DE PÁGINA (texto pequeno embaixo do h2)
@@ -2534,7 +2576,9 @@ table {
   background: var(--superficie);
   border: 2px solid transparent;
   box-shadow: 0 2px 10px rgba(26, 26, 26, 0.06);
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
 }
 a.resumo-card:hover {
   transform: translateY(-2px);
@@ -2573,7 +2617,7 @@ a.resumo-card:hover {
 
 .td-validade {
   font-size: 0.85rem;
-  /*color: var(--cinza-texto);*/ 
+  /*color: var(--cinza-texto);*/
 }
 .td-validade--vencido {
   color: var(--vermelho-escuro);
@@ -2721,7 +2765,9 @@ a.resumo-card:hover {
   border-radius: var(--raio-card);
   background: var(--superficie);
   border: 2px dashed var(--borda);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .checkin strong {
   display: block;
@@ -3042,8 +3088,20 @@ a.resumo-card:hover {
 }
 
 /* Validação de CPF em tempo real */
-.cpf-feedback { display: block; font-size: 0.8rem; margin-top: 0.25rem; }
-.cpf-feedback--ok   { color: var(--cor-sucesso, #22c55e); }
-.cpf-feedback--erro { color: var(--cor-erro, #ef4444); }
-input.cpf--valido   { border-color: var(--cor-sucesso, #22c55e); }
-input.cpf--invalido { border-color: var(--cor-erro, #ef4444); }
+.cpf-feedback {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+.cpf-feedback--ok {
+  color: var(--cor-sucesso, #22c55e);
+}
+.cpf-feedback--erro {
+  color: var(--cor-erro, #ef4444);
+}
+input.cpf--valido {
+  border-color: var(--cor-sucesso, #22c55e);
+}
+input.cpf--invalido {
+  border-color: var(--cor-erro, #ef4444);
+}

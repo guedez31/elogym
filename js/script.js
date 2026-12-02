@@ -147,6 +147,60 @@ if (campoBusca && filtroGrupos) {
 }
 
 // ===========================
+// BUSCA DE ALUNOS (só existe no Meus Alunos)
+// ===========================
+// Esconde/mostra as linhas da tabela conforme o nome digitado, sem recarregar a página.
+// Ignora acentos e maiúsculas ("jose" acha "José") e acha pedaço do nome ("silva" acha "João da Silva").
+const campoBuscaAluno = document.getElementById("busca-aluno");
+
+if (campoBuscaAluno) {
+  const linhasAluno = Array.from(document.querySelectorAll("tr[data-aluno]"));
+  const alunoVazio = document.getElementById("busca-aluno-vazia");
+  const contadorAlunos = document.getElementById("contador-alunos");
+  const tabelaAlunos = document.getElementById("tabela-alunos-wrapper");
+
+  function semAcentoAluno(texto) {
+    return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+
+  // Normaliza os nomes UMA vez só. Com 500+ alunos, refazer isso a cada tecla deixaria a busca lenta.
+  const nomesNormalizados = linhasAluno.map(function (linha) {
+    return semAcentoAluno(linha.dataset.aluno);
+  });
+
+  function filtrarAlunos() {
+    const termo = semAcentoAluno(campoBuscaAluno.value);
+    let visiveis = 0;
+
+    linhasAluno.forEach(function (linha, i) {
+      const mostrar = termo === "" || nomesNormalizados[i].includes(termo);
+      linha.hidden = !mostrar;
+      if (mostrar) visiveis++;
+    });
+
+    // Com a busca vazia volta tudo ao normal; com resultado zero some a tabela e aparece o aviso
+    if (tabelaAlunos) tabelaAlunos.hidden = visiveis === 0;
+    if (alunoVazio) alunoVazio.hidden = visiveis > 0;
+
+    if (contadorAlunos) {
+      contadorAlunos.hidden = termo === "";
+      contadorAlunos.textContent =
+        visiveis === 1 ? "1 aluno encontrado" : visiveis + " alunos encontrados";
+    }
+  }
+
+  campoBuscaAluno.addEventListener("input", filtrarAlunos);
+
+  // Esc limpa a busca sem precisar apagar letra por letra
+  campoBuscaAluno.addEventListener("keydown", function (evento) {
+    if (evento.key === "Escape") {
+      campoBuscaAluno.value = "";
+      filtrarAlunos();
+    }
+  });
+}
+
+// ===========================
 // SIGLAS DE SAÚDE (só existe no limitacoes.php)
 // ===========================
 
