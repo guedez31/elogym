@@ -10,9 +10,17 @@
     <script>
       (function () {
         var tema = null;
-        try { tema = localStorage.getItem("tema"); } catch (e) {}
-        if (!tema && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) tema = "escuro";
-        if (tema === "escuro") document.documentElement.setAttribute("data-tema", "escuro");
+        try {
+          tema = localStorage.getItem("tema");
+        } catch (e) {}
+        if (
+          !tema &&
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+        )
+          tema = "escuro";
+        if (tema === "escuro")
+          document.documentElement.setAttribute("data-tema", "escuro");
       })();
     </script>
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -30,9 +38,22 @@
         </nav>
 
         <!-- Botão do modo escuro (mesmo HTML do botao_tema() do includes/layout.php) -->
-        <button type="button" class="tema-toggle" data-tema-toggle aria-label="Alternar modo escuro" title="Modo escuro">
-          <svg class="tema-toggle__lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="tema-toggle__sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <button
+          type="button"
+          class="tema-toggle"
+          data-tema-toggle
+          aria-label="Alternar modo escuro"
+          title="Modo escuro"
+        >
+          <svg class="tema-toggle__lua" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg class="tema-toggle__sol" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"
+            />
+          </svg>
         </button>
 
         <a href="login.php" class="btn btn--primario header__cta">Entrar</a>
@@ -59,7 +80,11 @@
         </div>
       </div>
       <div class="hero__foto">
-        <!-- Substituir por foto real da academia -->
+        <!-- Trocar por foto real da AC Academia (mesmo nome de arquivo) -->
+        <img
+          src="img/hero-academia.jpg"
+          alt="Área de musculação da AC Academia"
+        />
       </div>
     </section>
 
@@ -105,7 +130,6 @@
 
         <div class="grid-diferenciais">
           <div class="diferencial card">
-            <div class="diferencial__icone">🏋️</div>
             <h3>Musculação completa</h3>
             <p>
               Equipamentos para todos os grupos musculares, sempre em bom
@@ -113,7 +137,6 @@
             </p>
           </div>
           <div class="diferencial card">
-            <div class="diferencial__icone">📋</div>
             <h3>Treino sob medida</h3>
             <p>
               Ficha digital feita pelo professor e ajustada conforme sua
@@ -121,7 +144,6 @@
             </p>
           </div>
           <div class="diferencial card">
-            <div class="diferencial__icone">🤝</div>
             <h3>Acompanhamento próximo</h3>
             <p>
               Professores que acompanham de verdade, sem aquela distância de
@@ -129,7 +151,6 @@
             </p>
           </div>
           <div class="diferencial card">
-            <div class="diferencial__icone">🕒</div>
             <h3>Horário flexível</h3>
             <p>
               Funcionamento amplo pra encaixar no seu dia, de manhã cedo até a
@@ -150,20 +171,29 @@
 
         <div class="grid-professores">
           <div class="card">
-            <div class="professor__foto"></div>
-            <h3>Nome do Professor</h3>
+            <div class="professor__foto">
+              <!-- alt vazio de propósito: o nome do professor já vem no <h3> abaixo -->
+              <img src="img/professor-1.jpg" alt="" loading="lazy" />
+            </div>
+            <h3>Maria Clara de Oliveira</h3>
             <span class="professor__especialidade"
               >Musculação e Hipertrofia</span
             >
           </div>
           <div class="card">
-            <div class="professor__foto"></div>
-            <h3>Nome do Professor</h3>
+            <div class="professor__foto">
+              <!-- alt vazio de propósito: o nome do professor já vem no <h3> abaixo -->
+              <img src="img/professor-2.jpg" alt="" loading="lazy" />
+            </div>
+            <h3>Pedro Silveira Martins</h3>
             <span class="professor__especialidade">Treinamento Funcional</span>
           </div>
           <div class="card">
-            <div class="professor__foto"></div>
-            <h3>Nome do Professor</h3>
+            <div class="professor__foto">
+              <!-- alt vazio de propósito: o nome do professor já vem no <h3> abaixo -->
+              <img src="img/professor-3.jpg" alt="" loading="lazy" />
+            </div>
+            <h3>Beatriz dos Santos Silva</h3>
             <span class="professor__especialidade">Emagrecimento</span>
           </div>
         </div>
@@ -171,7 +201,7 @@
         <br />
         <div style="text-align: center; margin-top: 32px">
           <a href="sobre.html" class="btn btn--secundario"
-            >Conheça toda a equipe</a
+            >Conheça nossa história</a
           >
         </div>
       </div>
