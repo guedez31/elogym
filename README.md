@@ -27,7 +27,16 @@ O sistema entrega duas coisas em um só lugar:
 
 O primeiro cliente é a **AC Academia**, uma academia de bairro. O objetivo é, a partir dela, levar a solução a outras academias de bairro de pequeno e médio porte.
 
-> **Status:** TCC entregue e apresentado. O projeto segue em evolução (melhorias de design, hospedagem oficial e implantação real na academia).
+**Por que não é só mais um sistema de academia?** A AC Academia já tem cadastro de alunos e catraca com reconhecimento facial. A EloGym **não** controla acesso nem cobra mensalidade: cobre apenas o que a academia ainda não tem, que é o site e a montagem e o acompanhamento dos treinos. É uma alternativa simples e barata aos sistemas grandes de gestão, que são caros e complexos demais para uma academia pequena.
+
+### Status
+
+| Frente | Situação |
+| --- | --- |
+| TCC (ETEC) | Entregue e apresentado em 08/12/2026, com boa recepção da banca |
+| Sistema | Funcional em ambiente local (XAMPP); ainda não hospedado |
+| Implantação na AC Academia | Pausada; retomada prevista para 2027 |
+| Vídeos/GIFs dos exercícios | Em aberto (veja [GIFs dos exercícios](#gifs-dos-exercícios)) |
 
 ---
 
@@ -36,14 +45,17 @@ O primeiro cliente é a **AC Academia**, uma academia de bairro. O objetivo é, 
 ### Para o aluno
 - Login com **CPF + senha**, com troca obrigatória de senha no primeiro acesso.
 - Tela **Meu treino**: fichas A, B, C... com exercícios, séries, repetições, ordem e observações (falha, drop set etc.).
-- **GIF demonstrativo** de cada exercício.
+- **GIF demonstrativo** de cada exercício (toque para ampliar).
+- **Marcar exercícios como feitos**, com barra de progresso (fica salvo só no celular, por treino e por dia).
 - **Check-in** ao concluir o treino do dia (com opção de desfazer se tocou sem querer).
+- **Ficha completa em PDF**, pela impressão do navegador, para quem prefere levar no papel.
+- **Aviso de ficha vencida** e **modo escuro** (segue o tema do aparelho).
 - Cada aluno só enxerga o próprio treino (o acesso é amarrado à sessão, nunca à URL).
 
 ### Para a professora
-- **Painel de alunos** com idade, limitações de saúde, status da ficha e último check-in, com filtros.
+- **Painel de alunos** com idade, limitações de saúde, status da ficha e último check-in, com filtros e busca por nome.
 - **Cadastro e edição de alunos**, incluindo as limitações de saúde (hipertensão, diabetes, lesões etc.).
-- **Montagem de treino**: cria as fichas (A a F), escolhe os exercícios por grupo muscular e define séries, repetições e observações.
+- **Montagem de treino**: cria as fichas (A a F), escolhe os exercícios por grupo muscular e define séries, repetições e observações. As limitações de saúde do aluno aparecem em destaque na hora de montar.
 - **Validade da ficha** (3 ou 4 meses, ou data personalizada), com status automático: *Sem treino*, *Em andamento*, *Em dia*, *Vence logo* (14 dias) e *Vencido*.
 - **Frequência**: visão geral dos últimos 14 dias de todos os alunos e calendário mensal por aluno.
 - **Catálogo de exercícios** e **limitações de saúde** editáveis pela própria professora.
@@ -75,6 +87,9 @@ O primeiro cliente é a **AC Academia**, uma academia de bairro. O objetivo é, 
 - Telas de professor protegidas por *include* que confere, a cada página, se o usuário está logado e ativo.
 - Área de administração restrita a professores com perfil `admin`.
 - Saída de dados com `htmlspecialchars` nas telas.
+- Dados de saúde (limitações) visíveis apenas para professores, nunca para outros alunos nem no PDF do aluno.
+
+> Itens ainda pendentes antes de uma publicação real (token CSRF, limite de tentativas de login, HTTPS, LGPD) estão no [Roadmap](#roadmap).
 
 ---
 
@@ -117,7 +132,9 @@ Banco `ac_academia`, com as tabelas:
 | `treino_exercicios` | Exercícios de cada ficha (séries, repetições, carga, ordem) |
 | `limitacoes_saude` | Siglas e descrições (PA, DB, LJ, LO...) |
 | `aluno_limitacoes` | Relação entre alunos e limitações |
-| `checkins` | Dias em que o aluno concluiu o treino |
+| `checkins` | Dias em que o aluno concluiu o treino (no máximo um por aluno por dia) |
+
+Todos os dados do dump são fictícios, criados para demonstração. Não há nenhum aluno real no repositório.
 
 ---
 
@@ -145,7 +162,7 @@ Banco `ac_academia`, com as tabelas:
    ```php
    <?php
    $host = 'localhost';
-   $port = '3306';          // no XAMPP padrão; ajuste se usar outra porta
+   $port = '3306';          // padrão do XAMPP; o dump foi gerado numa instalação na porta 3307, ajuste se precisar
    $db   = 'ac_academia';
    $user = 'root';
    $pass = '';
@@ -163,19 +180,37 @@ Banco `ac_academia`, com as tabelas:
 
 4. **Acesse** `http://localhost/elogym/` (ou o nome da pasta onde clonou) e entre em `login.php`.
    Alunos e professores usam o **CPF (só números) + senha**.
+   Para testar com os dados de demonstração: CPF `222.333.444-55` (administradora) e senha `password`. Todos os usuários fictícios do dump usam essa mesma senha, que **nunca deve ser usada fora do ambiente local**.
 
 ### GIFs dos exercícios
 
-Os GIFs da pasta `midia/` foram adicionados à mão apenas para uso local e **não devem ser versionados** (direitos autorais). Sem eles, os exercícios aparecem normalmente, só que sem a demonstração. A produção de vídeos próprios dos exercícios está nos planos do projeto.
+Os GIFs da pasta `midia/` foram baixados de terceiros apenas para a demonstração do TCC e **não podem ir para produção** (direitos autorais, além de pesarem cerca de 240 MB). Sem eles, os exercícios aparecem normalmente, só que com um ícone no lugar da demonstração.
+
+A direção decidida é **gravar vídeos próprios** dos exercícios mais usados na própria academia, em MP4 curto e em loop, bem mais leve que GIF, com upload pela tela do professor. Enquanto isso não existir, a versão de produção deve seguir sem mídia.
 
 ---
 
 ## Roadmap
 
-- [ ] Vídeos/GIFs próprios dos principais exercícios da academia
-- [ ] Hospedagem e domínio oficiais
-- [ ] Melhorias de design
-- [ ] Implantação na AC Academia e expansão para outras academias de bairro
+### Antes de colocar no ar
+- [ ] Vídeos próprios dos principais exercícios (ou publicar sem mídia)
+- [ ] Token CSRF nos formulários e limite de tentativas de login
+- [ ] HTTPS, hospedagem e domínio oficiais
+- [ ] LGPD: política de privacidade e consentimento para o registro de limitações de saúde
+- [ ] Remover arquivos de teste (`gerar-hash.php` e `teste-conexao.php`) e começar o banco de produção sem dados fictícios
+- [ ] Definir se o aluno pode fazer dois check-ins no mesmo dia (hoje o banco aceita só um)
+
+### Melhorias planejadas
+- [ ] Modelos de treino (aplicar uma ficha pronta a vários alunos)
+- [ ] Reordenar exercícios da ficha e arquivar fichas antigas
+- [ ] Registro de carga e evolução do aluno
+- [ ] Recuperação de senha por e-mail ou WhatsApp
+- [ ] Upload de mídia pela tela do exercício
+- [ ] PWA (ícone na tela inicial do celular)
+- [ ] Configuração por academia (nome, cores e contatos) para atender outras academias
+
+### Negócio
+- [ ] Implantação na AC Academia (prevista para 2027) e expansão para outras academias de bairro
 
 ---
 
