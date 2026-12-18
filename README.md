@@ -180,7 +180,7 @@ Todos os dados do dump são fictícios, criados para demonstração. Não há ne
 
 4. **Acesse** `http://localhost/elogym/` (ou o nome da pasta onde clonou) e entre em `login.php`.
    Alunos e professores usam o **CPF (só números) + senha**.
-   Para testar com os dados de demonstração: CPF `222.333.444-55` (administradora) e senha `password`. Todos os usuários fictícios do dump usam essa mesma senha, que **nunca deve ser usada fora do ambiente local**.
+   Os usuários fictícios do dump têm uma senha de teste simples; peça ao time ou gere um novo hash com `gerar-hash.php` (e apague esse arquivo depois).
 
 ### GIFs dos exercícios
 
